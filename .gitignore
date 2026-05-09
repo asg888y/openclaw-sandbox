@@ -1,0 +1,5 @@
+# 敏感信息 - 不要提交
+openclaw.json
+*.log
+workspace/
+logs/

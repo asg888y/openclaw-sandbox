@@ -1,0 +1,78 @@
+;; OpenClaw Sandbox Profile - Seatbelt沙箱配置
+;; 允许飞书和讯飞API网络访问
+
+(version 1)
+(deny default)
+
+;; 允许的基本操作
+(allow process-exec)
+(allow process-fork)
+(allow signal (target self))
+(allow sysctl-read)
+(allow mach-lookup)
+
+;; 文件系统 - 沙箱目录
+(allow file-read* (subpath "/Users/yezhong/openclaw-sandbox"))
+(allow file-write* (subpath "/Users/yezhong/openclaw-sandbox"))
+
+;; 系统和运行时
+(allow file-read* (subpath "/usr/local"))
+(allow file-read* (subpath "/opt/homebrew"))
+(allow file-read* (subpath "/System"))
+(allow file-read* (subpath "/Library"))
+(allow file-read* (subpath "/Users/yezhong/.nvm"))
+(allow file-read* (subpath "/private/etc"))
+(allow file-read* (subpath "/etc"))
+
+;; Node.js 运行时
+(allow file-read* (regex #"^/Users/yezhong/\.nvm/versions/node/.*"))
+(allow file-read* (regex #"^/usr/local/lib/node_modules"))
+(allow file-read* (regex #"^/opt/homebrew/.*node"))
+
+;; 临时文件
+(allow file-read* (subpath "/private/tmp"))
+(allow file-write* (subpath "/private/tmp"))
+
+;; 网络 - 讯飞API
+(allow network-outbound
+  (regex #"maas-coding-api\.cn-huabei-1\.xf-yun\.com"))
+(allow network-outbound
+  (regex #"dashscope\.xf-yun\.com"))
+
+;; 网络 - 飞书
+(allow network-outbound
+  (regex #"open\.feishu\.cn"))
+(allow network-outbound
+  (regex #"open\.larksuite\.com"))
+(allow network-outbound
+  (regex #"ws\.feishu\.cn"))
+(allow network-outbound
+  (regex #"wss://.*\.feishu\.cn"))
+
+;; 网络 - DNS和本地
+(allow network-outbound
+  (literal "127.0.0.1")
+  (port 18790))
+(allow network-outbound
+  (literal "8.8.8.8")
+  (port 53))
+(allow network-outbound
+  (literal "8.8.4.4")
+  (port 53))
+(allow network-outbound
+  (literal "1.1.1.1")
+  (port 53))
+
+;; 网络 - HTTPS通用
+(allow network-outbound
+  (remote tcp)
+  (port 443))
+(allow network-outbound
+  (remote tcp)
+  (port 80))
+
+;; 内存限制 (1GB)
+(limit memory 1073741824)
+
+;; CPU时间限制
+(limit cpu-time 7200)
